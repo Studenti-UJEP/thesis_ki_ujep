@@ -1,14 +1,4 @@
- %volby: 
-% male × female
-% czech × english
-% a studijní program / obor 
-% is_bc (nejvíc odladěno)
-% api_bc
-% api_ing
-% edu_bc
-% edu_ing
-
-\documentclass[male,czech,api_bc]{kitheses}
+\documentclass[male,czech,api_bc]{kithesis}
 \usepackage{ifthen}
 
 \usepackage{amsmath,amssymb}
@@ -17,9 +7,7 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{afterpage}
-\usepackage{microtype} % přesnější typografie
-
-% workaround for imcompatibility of czech babel and biblatex
+\usepackage{microtype}
 
 \iftutex
 \else
@@ -33,33 +21,28 @@
 \makeatother
 \fi
 
-
-
-% fonty lze měnit (detaily viz sekce fonty)
 \iftutex
-	\usepackage{fontspec}  % nastavení fontů pro LuaLaTeX a XeLaTeX
+	\usepackage{fontspec}
 	\setmainfont{Libertinus Serif}
 	\setsansfont{Libertinus Sans}
 	\setmonofont[Scale=MatchLowercase]{Source Code Pro}
 	\usepackage{unicode-math}
 	\setmathfont{Libertinus Math}
 \else
-	\usepackage[utf8]{inputenc} % nastavení pro PDF LaTeX
+	\usepackage[utf8]{inputenc}
 	\usepackage[T1]{fontenc}
 	\usepackage{libertinus}
+    \usepackage{csquotes}
 	\renewcommand{\ttdefault}{pxtt}
 \fi
-
-\usepackage{csquotes} % uvozovky
 
 \usepackage[style=iso-numeric,shortnumeration=true]{biblatex}
 \addbibresource{thesis.bib}
 
-% sazba ukázek kódu 
 
 \usepackage{listings}
 
-% ukázka pro nastavení balíku listings pro sazbu ukázek zdrojových kódů
+
 \lstset{ %
   language=Python,                % the language of the code
   basicstyle=\small\ttfamily,    
@@ -80,7 +63,6 @@
 \newcommand{\ZT}[1]{\colorbox{yellow}{\color{red}{#1}}}
 
 
-% TOTO JE POTŘEBA ZMĚNIT !!!!!!
 \newcommand{\nazevcz}{\ZT{Závěrečná práce na KI PřF UJEP}}        % zde VYPLŇTE český název práce (přesně podle zadání!)
 \newcommand{\nazeven}{\ZT{Thesis on KI PřF}}     % zde VYPLŇTE anglický název práce (přesně podle zadání!)
 \newcommand{\autor}{\ZT{Jiří Fišer}}           % zde VYPLŇTE své jméno a příjmení
@@ -135,7 +117,7 @@
 \Huge\sffamily
 \ifthenelse{\boolean{czech}}{\nazevcz}{\nazeven}\par
 \vspace{0.6cm}
-\Large\scshape \ifthenelse{\b\Large\scshape 
+\Large\scshape 
 \ifthenelse{\boolean{czech}}
     {
     \ifthenelse{\boolean{bc}}{bakalářská}{diplomová} práce
@@ -153,14 +135,15 @@
     \autorNazev: 	& \autor\\
     \vedouciNazev: 	& \vedouci\\
 &\\
-\programNazev:       & \program\\
-\ifthenelse{\boolean{api}}{\oborNazev:          & \obor\\}{}
+\programNazev:       & \program\\ 
+\ifthenelse{\boolean{is}}{\oborNazev:          & \obor\\}{}
 \end{tabular} 
 }
 \vspace{1.5cm}
 \begin{center}
   \Large\scshape   Ústí nad Labem \rok
 \end{center}
+
 
 \cleardoublepage
 \thispagestyle{empty}
