@@ -1,3 +1,12 @@
+ %volby: 
+% male × female
+% czech × english (zatím funguje jen czech)
+% a studijní program / obor 
+% api_bc
+% api_ing
+% edu_bc
+% edu_ing
+
 \documentclass[male,czech,api_bc]{kithesis}
 \usepackage{ifthen}
 
@@ -7,7 +16,6 @@
 \usepackage{array}
 \usepackage{longtable}
 \usepackage{afterpage}
-\usepackage{microtype}
 
 \iftutex
 \else
@@ -15,11 +23,12 @@
 \makeatletter
 \newcommand\my@hyphen{-}
 \newcommand\my@apostroph{'}
-\newcommand\fail{}
-\patchcmd\select@language{-}{\my@hyphen }{}{\fail}
-\patchcmd\select@language{'}{\my@apostroph }{}{\fail}
+\patchcmd\select@language{-}{\my@hyphen}{}{}
+\patchcmd\select@language{'}{\my@apostroph}{}{}
 \makeatother
 \fi
+
+\usepackage{microtype}  % přesnější typografie
 
 \iftutex
 	\usepackage{fontspec}
@@ -32,31 +41,28 @@
 	\usepackage[utf8]{inputenc}
 	\usepackage[T1]{fontenc}
 	\usepackage{libertinus}
-    \usepackage{csquotes}
 	\renewcommand{\ttdefault}{pxtt}
 \fi
+
+\usepackage{csquotes} % uvozovky
 
 \usepackage[style=iso-numeric,shortnumeration=true]{biblatex}
 \addbibresource{thesis.bib}
 
 
-\usepackage{listings}
+\usepackage{minted}
 
+\usemintedstyle{friendly}
 
-\lstset{ %
-  language=Python,                % the language of the code
-  basicstyle=\small\ttfamily,    
-  backgroundcolor=\color{white},   % choose the background color. You must add \usepackage{color}
-  showspaces=false,                % show spaces adding particular underscores
-  showstringspaces=true,           % underline spaces within strings
-  showtabs=false,                  % show tabs within strings adding particular underscores
-  frame=single,                    % adds a frame around the code
-  tabsize=3,                       % sets default tabsize to 2 spaces
-  breaklines=true,                 % sets automatic line breaking
-  breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
-  keywordstyle=\bfseries,          % keyword style
-  commentstyle=\rmfamily,       % comment style
-  stringstyle=\itshape\color,   % string literal style
+\setminted{
+  fontsize=\small,
+  baselinestretch=1,
+  bgcolor=white,
+  breaklines=true,
+  breakanywhere=false,
+  tabsize=3,
+  frame=single,
+  linenos=false
 }
 
 % barevné zvýraznění textů, které je nutno nahradit
@@ -92,6 +98,7 @@
  
 % odstraňte pokud vám vadí absence zarovnání dole 
 \raggedbottom
+%\sloppy
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % vlastní začátek dokumentu
@@ -181,7 +188,7 @@ which I quote in the enclosed list of literature.
 {
 Byl\ifthenelse{\boolean{feminum}}{a}{} jsem seznámen\ifthenelse{\boolean{feminum}}{a}{} 
 s tím, že se na moji práci vztahují práva a povinnosti vyplývající ze
-zákona č. 121/2000 Sb., ve znění zákona č. 81/2005 Sb., autorský zákon, zejména se
+zákona č.~121/2000 Sb., ve znění zákona č.~81/2005 Sb., autorský zákon, zejména se
 skutečností, že Univerzita Jana Evangelisty Purkyně v Ústí nad Labem má právo na uzavření
 licenční smlouvy o užití této práce jako školního díla podle § 60 odst. 1 autorského zákona, a
 s tím, že pokud dojde k užití této práce mnou nebo bude poskytnuta licence o užití jinému
@@ -402,11 +409,11 @@ stran u oboustranného tisku. V praxi se však ukazuje, že u závěrečných pr
 
 Sazba ukázek kódu je klíčová pro bakalářské práce věnované implementaci nějaké aplikace či knihovny.
 
-Základní zásady pro sazbu ukázek kódu:
-
-\begin{enumerate}
-\item 
-\end{enumerate}
+\begin{minted}{python}
+def hello(name):
+    # comment
+    print("Hello", name)
+\end{minted}
 
 \chapter{Citace}
 
